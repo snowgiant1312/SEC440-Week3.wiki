@@ -12,6 +12,33 @@ keepalived vrrp address - 10.0.5.10
 
 >sudo mysql_secure_installation (-y to all)
 
+**mysqld replication settings**
+
+[mysqld]
+
+bind-address = 10.0.5.X
+
+server_id = (depends on server, 1 for u1)
+
+log_bin = /var/log/mysql/mysql-bin.log
+
+log_bin_index = /var/log/mysql-bin.log.index
+
+relay_log = /var/log/mysql/mysql-relay-bin
+
+relay_log_index = /var/log/mysql/mysql-relay-bin.index
+
+expire_logs_days = 10
+
+max_binlog_size = 100M
+
+log_slave_updates = 1
+
+auto-increment-increment = (different on each server to not cause conflicts)
+
+auto-increment-offset = (different on each server to not cause conflicts)
+
+
 edit bind-address to database server's address in /etc/mysql/mariadb.conf.d/50-server.cnf file
 
 my.cnf
