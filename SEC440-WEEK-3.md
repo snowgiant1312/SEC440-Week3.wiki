@@ -14,8 +14,6 @@ keepalived vrrp address - 10.0.5.10
 
 edit bind-address to database server's address in /etc/mysql/mariadb.conf.d/50-server.cnf file
 
-m
-
 my.cnf
 
 **web02,03 configurations**
