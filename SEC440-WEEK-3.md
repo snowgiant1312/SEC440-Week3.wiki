@@ -74,3 +74,8 @@ DATABASES = {
 
 }
 
+**django initialization**
+
+>python manage.py migrate (database setup)
+
+>python manage.py createsuperuser 
