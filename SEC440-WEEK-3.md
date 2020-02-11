@@ -4,7 +4,9 @@ IPV4 - 10.0.5.115, 10.0.5.116, 10.0.5.117
 
 Gateway - virtual address 10.0.5.1
 
-Database servers mariadb install config:
+keepalived vrrp address - 10.0.5.10
+
+**Database servers mariadb install config:**
 
 >sudo apt install mariadb-server
 
@@ -14,39 +16,35 @@ edit bind-address to database server's address in /etc/mysql/mariadb.conf.d/50-s
 
 my.cnf
 
+**web02,03 configurations**
 
-web02,03 configurations
+settings.py django config 
 
-yum install php-gd, yum install php-mysql, yum install php, yum install mariadb
+'
+ALLOWED_HOST = ['server IPS connecting']
 
-wget http://wordpress.org/latest.tar.gz ---> tar xzvf latest.tar.gz
+DATABASES = {
 
-mkdir /var/www/html/wp-content/uploads
+  'default': {
 
-chown -R apache:apache /var/www/html/*
+    'ENGINE': 'django.db.backends.mysql',
 
-cp wp-config-sample.php wp-config.php
+    'NAME': 'djangodb',
 
+    'USER': 'djuser',
 
-HAPROXY SETTINGS:
-frontend http_front
+    'PASSWORD': 'donch!420',
 
-bind *:80
+    'HOST': '10.0.5.10',
 
-stats uri /haproxy?stats
+    'PORT': '3306',
 
-acl url_blog path_beg /blog
+    'OPTIONS': {
 
-use_backend blog_back if url_blog
+         'init_command': "SET sql_mode='STRICT_TRANS_TABLES'"
+    }
 
-default_backend http_back
+  }
 
-backend http_back
-
-balance roundrobin
-
-server web02-rob 10.0.5.110:80 check
-
-server web03-rob 10.0.5.111:80 check
-
-
+}
+'
